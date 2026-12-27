@@ -1,36 +1,14 @@
-# WARGO DRIVE 0.1
+# WARGO DRIVE
 
-Первый исходный прототип Android-приложения WARGO DRIVE на Kotlin + Jetpack Compose.
+Android app prototype, version 0.1.
 
-## Что реализовано
-- Тёмная автомобильная панель в графитово-синей палитре.
-- Часы и дата в реальном времени.
-- Отображение уровня аккумулятора и состояния зарядки.
-- Получение текущей погоды через Open-Meteo по последнему известному местоположению (требуется разрешение геолокации и интернет).
-- Заготовки плиток 2ГИС, VK X и голосового помощника.
+## Build APK with GitHub Actions
 
-## Сборка
-1. Установить Android Studio (версия с поддержкой Android Gradle Plugin 8.7.3).
-2. Открыть папку проекта `WargoDrive01`.
-3. Дождаться Gradle Sync.
-4. Подключить телефон с включённой USB-отладкой.
-5. Нажать Run или выбрать Build > Build APK(s).
+1. Upload the contents of this repository to your GitHub repository (keep the `.github/workflows/build-apk.yml` path).
+2. Open the **Actions** tab.
+3. Select **Build WARGO DRIVE APK**.
+4. Press **Run workflow** and wait for the job to finish successfully.
+5. Open the completed workflow run and download the artifact **WARGO-DRIVE-0.1-debug-apk**.
+6. Unzip the downloaded artifact. The APK inside is `app-debug.apk`.
 
-Минимальная версия Android: 8.0 (API 26). Целевая версия: Android 15 (API 35).
-
-## Примечания
-- Это исходный проект, а не готовый APK.
-- Для погоды приложение использует Open-Meteo и разрешение геолокации. Если последнее известное местоположение отсутствует, погода пока не загрузится.
-- Кнопки 2ГИС и VK X пока являются визуальными заглушками; запуск приложений и медиаконтроль запланированы для следующих сборок.
-- Голосовой помощник пока отображается как будущий модуль.
-
-## Сборка APK без компьютера (через GitHub Actions)
-
-В проект добавлен workflow `.github/workflows/build-apk.yml`. После загрузки содержимого проекта в GitHub:
-1. Открой вкладку **Actions** репозитория.
-2. Выбери **Build WARGO DRIVE APK**.
-3. Нажми **Run workflow** (или дождись сборки после загрузки в ветку `main`).
-4. После успешной сборки открой запуск workflow и скачай artifact `WARGO-DRIVE-0.1-debug-apk`.
-5. Распакуй artifact и установи `app-debug.apk` на Android.
-
-Это debug-сборка для тестирования. При первой установке Android может попросить разрешить установку приложений из используемого браузера или файлового менеджера.
+The workflow uses Java 17, Gradle 8.9, Android SDK Platform 35, and Build Tools 35.0.0.
